@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Saal Saath • For My Kismish ❤️</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFBF7;
+      --bg-blush: #FFF0F3;
+      --paper: #FFFFFF;
+      --ink: #2D1F24;
+      --muted: #6E565E;
+      --rose: #C84B66;
+      --rose-light: #FDE8EC;
+      --gold: #C58B4B;
+    }
+
+    html, body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      cursor: auto !important;
+      overflow-x: hidden;
+    }
+
+    button, a, [role="button"], .cursor-pointer {
+      cursor: pointer !important;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive, serif;
+    }
+
+    /* Ambient Light Gradient Background */
+    .romantic-bg {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(253, 226, 232, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(255, 236, 214, 0.7) 0%, transparent 42%),
+        radial-gradient(circle at 50% 65%, rgba(252, 232, 238, 0.55) 0%, transparent 50%),
+        #FFFBF7;
+    }
+
+    /* Stationery Lined Paper */
+    .letter-paper {
+      background-color: #FFFDFB;
+      background-image: linear-gradient(to bottom, transparent 35px, rgba(200, 75, 102, 0.08) 36px);
+      background-size: 100% 36px;
+      box-shadow:
+        0 20px 50px -15px rgba(155, 78, 96, 0.14),
+        0 0 0 1px rgba(200, 75, 102, 0.12);
+    }
+
+    /* Step-by-Step Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(36px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Envelope 3D Animation */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(175deg);
+    }
+    .envelope-letter-peek {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.6s ease 0.25s;
+    }
+    .envelope-open .envelope-letter-peek {
+      transform: translateY(-28px);
+      opacity: 1;
+    }
+
+    /* Wax Seal Pulse */
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(200, 75, 102, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 12px 32px rgba(200, 75, 102, 0.5); }
+    }
+    .wax-seal {
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Polaroid Card Tilt & Float */
+    .polaroid-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 24px 45px -12px rgba(160, 70, 90, 0.22);
+      z-index: 10;
+    }
+
+    /* Typewriter Cursor */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .ink-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: var(--rose);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blinkCaret 0.75s infinite;
+    }
+
+    /* Floating Sparkle Cursor Trail */
+    .cursor-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 9999px;
+      animation: sparkleFade 0.85s ease-out forwards;
+    }
+    @keyframes sparkleFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      100% { transform: translate(-50%, -85%) scale(0.2); opacity: 0; }
+    }
+
+    /* Subtle Floating Petals */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Locked chapters before envelope opens */
+    .chapters-locked {
+      display: none;
+    }
+  </style>
+</head>
+<body class="romantic-bg min-h-screen selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Top Minimal Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFFBF7]/80 border-b border-rose-200/50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-100 text-rose-600 text-sm">💌</span>
+        <span class="font-serif-display font-semibold text-base sm:text-lg tracking-tight text-[#2D1F24]">
+          4 Saal Saath ❤️
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Hidden Easter Egg Star -->
+        <button id="secretStarBtn" title="A little secret..." class="w-8 h-8 rounded-full flex items-center justify-center text-amber-500/70 hover:text-amber-600 hover:bg-amber-50 transition" aria-label="Hidden Surprise">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </button>
+
+        <button id="toggleSparkleBtn" class="text-xs font-medium px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+          <span id="sparkleBtnLabel">Sparkles: ON</span>
+        </button>
+
+        <button id="girlfriendViewBtn" class="hidden text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+          Exit Preview
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#2D1F24] text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- =========================================================
+       STEP 1: OPENING ENVELOPE (CHITTI) & CUTE MESSAGE
+  ========================================================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24">
+    <section id="step1-envelope" class="min-h-[80vh] flex flex-col items-center justify-center text-center py-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-rose-200/80 shadow-sm text-xs font-medium text-rose-700 mb-5">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        For My Kismish ❤️
+      </div>
+
+      <h1 class="font-serif-display text-3xl sm:text-5xl font-bold text-[#2D1F24] leading-tight max-w-2xl">
+        Tumhare Liye Ek Chhoti Si <span class="italic text-[#C84B66]">Chitti</span> ❤️
+      </h1>
+
+      <p id="openingMessageDisplay" class="mt-4 text-base sm:text-lg text-[#6E565E] max-w-xl leading-relaxed">
+        Hey Kismish... Aaj humare 4 saal pure ho rahe hain aur main chahta tha ki tumhare chehre par wo pyaari si smile aaye jo mujhe sabse zyada pasand hai. Bas is chitti ko kholo ❤️
+      </p>
+
+      <!-- Interactive Wax-Sealed Envelope -->
+      <div class="envelope-wrapper mt-8 w-full max-w-md">
+        <div id="envelopeBox" class="relative bg-gradient-to-br from-[#FFFDFB] to-[#FFF2F4] border border-rose-200 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(200,75,102,0.2)] overflow-hidden">
+          <!-- Decorative Top Flap -->
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-rose-100/90 to-rose-50/40 border-b border-rose-200/70 rounded-t-3xl flex items-end justify-center pb-2 pointer-events-none">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rose-400 font-semibold">Sealed With Love</span>
+          </div>
+
+          <!-- Inner Peek Card -->
+          <div class="envelope-letter-peek opacity-90 pt-16 pb-4">
+            <p class="font-handwriting text-2xl sm:text-3xl text-[#C84B66]">
+              "Sirf Tumhare Liye, Kismish..."
+            </p>
+            <p class="text-xs sm:text-sm text-[#6E565E] mt-1">
+              4 saal ki humari pyaari si kahani
+            </p>
+          </div>
+
+          <!-- Wax Seal Button -->
+          <div class="mt-4 flex flex-col items-center">
+            <button id="openEnvelopeBtn" class="wax-seal w-20 h-20 rounded-full bg-gradient-to-br from-[#D95B75] to-[#B03550] text-white flex flex-col items-center justify-center border-4 border-rose-200/80 transition focus:outline-none">
+              <i data-lucide="heart" class="w-7 h-7 fill-white"></i>
+              <span class="text-[10px] font-bold tracking-wider uppercase mt-0.5">Open</span>
+            </button>
+            <span id="envelopeHint" class="mt-3 text-xs font-medium text-rose-600/90">
+              Tap the heart seal to open your chitti
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         UNLOCKED CHAPTERS (STEP-BY-STEP SCROLL REVEAL)
+    ========================================================== -->
+    <div id="unlockedChapters" class="chapters-locked space-y-24 sm:space-y-32 mt-6">
+
+      <!-- STEP 2: 13 DEC 10:47 PM & 4 YEARS CELEBRATION COUNTER -->
+      <section id="step2-time" class="reveal-section">
+        <div class="bg-white/90 backdrop-blur-sm border border-rose-200/70 rounded-3xl p-6 sm:p-10 shadow-[0_18px_45px_-15px_rgba(180,80,100,0.14)] text-center relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 w-36 h-36 bg-rose-100/60 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-amber-100/60 rounded-full blur-2xl pointer-events-none"></div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold tracking-wide uppercase">
+            <i data-lucide="party-popper" class="w-3.5 h-3.5"></i>
+            4 Saal Pure Hone Ki Badhai! 🎉
+          </span>
+
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#2D1F24] mt-4">
+            Happy 4th Anniversary, Meri Jaan!
+          </h2>
+
+          <p class="mt-3 text-sm sm:text-base text-[#6E565E] max-w-xl mx-auto">
+            Yaad hai wo exact moment jab tumne mujhe <strong class="text-[#C84B66]">"YES"</strong> bola tha? Us ek pal ne meri poori duniya badal di.
+          </p>
+
+          <!-- Iconic Timestamp Pill (Hidden Easter Egg: Tap 3 times!) -->
+          <div class="mt-6 flex justify-center">
+            <button id="magicTimeBadge" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 hover:border-rose-300 shadow-sm transition" title="Psst... tap 3 times for a hidden surprise!">
+              <span class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-rose-600">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </span>
+              <div class="text-left">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-rose-600">The Moment You Said Yes</div>
+                <div class="font-serif-display text-lg sm:text-xl font-bold text-[#2D1F24]">
+                  13 December 2022 • 10:47 PM
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Live 4-Year Counter -->
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-2xl mx-auto">
+            <div class="bg-[#FFFBF7] border border-rose-100 rounded-2xl p-3.5 shadow-sm">
+              <div id="cntYears" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#C84B66]">4</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#6E565E] font-medium mt-0.5">Years</div>
+            </div>
+            <div class="bg-[#FFFBF7] border border-rose-100 rounded-2xl p-3.5 shadow-sm">
+              <div id="cntDays" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2D1F24]">0</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#6E565E] font-medium mt-0.5">Days</div>
+            </div>
+            <div class="bg-[#FFFBF7] border border-rose-100 rounded-2xl p-3.5 shadow-sm">
+              <div id="cntHours" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2D1F24]">0</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#6E565E] font-medium mt-0.5">Hours</div>
+            </div>
+            <div class="bg-[#FFFBF7] border border-rose-100 rounded-2xl p-3.5 shadow-sm">
+              <div id="cntMinutes" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2D1F24]">0</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#6E565E] font-medium mt-0.5">Minutes</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-[#FFFBF7] border border-rose-100 rounded-2xl p-3.5 shadow-sm">
+              <div id="cntSeconds" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#C58B4B]">0</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#6E565E] font-medium mt-0.5">Seconds</div>
+            </div>
+          </div>
+
+          <p id="milestoneStatusText" class="mt-4 text-xs sm:text-sm font-medium text-rose-700 bg-rose-50 inline-block px-4 py-1.5 rounded-full">
+            4 magical years of love, laughter & us ❤️
+          </p>
+
+          <div class="mt-7">
+            <a href="#step3-letter" class="inline-flex items-center gap-2 text-sm font-semibold text-[#C84B66] hover:text-rose-700 transition">
+              Aage Padho <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: AUTO-WRITING CHITTI (AUTOMATIC TYPEWRITER LETTER) -->
+      <section id="step3-letter" class="reveal-section">
+        <div class="text-center mb-6">
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#2D1F24] mt-1">
+            Meri Chitti, Sirf Tumhare Liye ✍️
+          </h2>
+        </div>
+
+        <div class="letter-paper rounded-3xl p-6 sm:p-10 md:p-12 relative">
+          <!-- Top stationery stamp -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-rose-200/60">
+            <div class="font-handwriting text-2xl text-[#C84B66]">
+              Dil Se Likhi Chitti • For Anu ❤️
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="replayLetterBtn" class="text-xs font-medium px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Replay Writing
+              </button>
+              <button id="instantLetterBtn" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white text-[#6E565E] border border-stone-200 hover:bg-stone-50 transition">
+                Show Full
+              </button>
+            </div>
+          </div>
+
+          <!-- Auto-typed Letter Body -->
+          <div class="min-h-[260px] text-base sm:text-lg leading-[36px] text-[#2D1F24] font-normal whitespace-pre-line">
+            <span id="typedLetterText"></span><span id="letterCaret" class="ink-caret"></span>
+          </div>
+
+          <div id="letterSignature" class="mt-8 pt-4 text-right opacity-0 transition-opacity duration-700">
+            <p class="font-handwriting text-3xl text-[#C84B66]">Hamesha Tumhara ❤️</p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <a href="#step4-photos" class="inline-flex items-center gap-2 text-sm font-semibold text-[#C84B66] hover:text-rose-700 transition">
+            Humari Yaadein <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- STEP 4: PHOTO MEMORIES GALLERY (ANIMATED POLAROIDS + MULTI UPLOAD) -->
+      <section id="step4-photos" class="reveal-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#2D1F24] mt-1">
+              Moments Jo Dil Ke Kareeb Hain 📸
+            </h2>
+          </div>
+
+          <label id="quickAddPhotosLabel" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#C84B66] hover:bg-[#B23B55] text-white text-xs sm:text-sm font-semibold shadow-md transition shrink-0">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            Add Your Photos
+            <input id="quickPhotoUpload" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <!-- Animated Polaroid Grid -->
+        <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="#step5-videos" class="inline-flex items-center gap-2 text-sm font-semibold text-[#C84B66] hover:text-rose-700 transition">
+            Neeche Dekho <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- STEP 5: 3 SHORT VIDEO CLIPS -->
+      <section id="step5-videos" class="reveal-section">
+        <div class="text-center mb-8">
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#2D1F24] mt-1">
+            Humare Kuch Special Moments 🎬
+          </h2>
+        </div>
+
+        <div id="videoClipsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically by JS (3 video slots) -->
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="#step6-surprise" class="inline-flex items-center gap-2 text-sm font-semibold text-[#C84B66] hover:text-rose-700 transition">
+            Ek Aakhri Cheez ❤️ <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- STEP 6: HIDDEN SURPRISE SCRATCH CARD & 4-YEAR CELEBRATION FINALE -->
+      <section id="step6-surprise" class="reveal-section">
+        <div class="bg-gradient-to-br from-white via-[#FFF7F8] to-[#FFF5EA] border border-rose-200/80 rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_-15px_rgba(200,75,102,0.18)] text-center">
+
+
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#2D1F24] mt-3">
+            Scratch Karein Ek Special Surprise Ke Liye ✨
+          </h2>
+          <p class="text-sm text-[#6E565E] mt-1">
+            Apni finger ya mouse se neeche golden card ko scratch karo!
+          </p>
+
+          <!-- Interactive Gold Foil Scratch Card -->
+          <div class="mt-6 relative w-full max-w-md h-44 mx-auto rounded-2xl overflow-hidden shadow-inner border-2 border-amber-300/80 bg-white flex items-center justify-center p-5 select-none">
+            <div id="scratchRevealContent" class="text-center">
+              <div class="text-xs uppercase tracking-widest text-amber-600 font-bold mb-1">4th Anniversary Promise</div>
+              <p id="scratchMessageText" class="font-handwriting text-2xl sm:text-3xl text-[#C84B66] leading-snug">
+                Ek special Rishikesh wali trip, Ganga aarti, long drive & unlimited hugs — aur doctor sahiba, aaj mere dil ka ilaaj sirf tumhari ek kiss hai! 😉❤️
+              </p>
+            </div>
+            <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full touch-none"></canvas>
+          </div>
+
+          <div class="mt-3 flex justify-center">
+            <button id="resetScratchBtn" class="text-xs text-[#6E565E] hover:text-[#C84B66] underline">
+              Reset Scratch Card
+            </button>
+          </div>
+
+          <!-- Celebration & Hug Counter -->
+          <div class="mt-8 pt-8 border-t border-rose-200/60 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="celebrateFinaleBtn" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#C84B66] to-[#D9725B] hover:opacity-95 text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-300/50 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              Celebrate 4 Years Together! 🎉
+            </button>
+
+            <button id="sendHugBtn" class="px-5 py-3.5 rounded-full bg-white border border-rose-200 hover:bg-rose-50 text-[#2D1F24] font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+              <span>🤗 Send a Hug</span>
+              <span id="hugCountBadge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">0</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FLOATING CUSTOMIZE BUTTON (FOR THE BOYFRIEND TO ADD MEDIA)
+  ========================================================== -->
+  <button id="openCustomizeBtn" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-[#2D1F24] hover:bg-[#422E35] text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 transition">
+    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+    <span>Customize / Add Media</span>
+  </button>
+
+  <!-- =========================================================
+       CUSTOMIZE STUDIO DRAWER MODAL
+  ========================================================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-rose-100">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+        <div>
+          <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2D1F24]">Customize Your Surprise ⚙️</h3>
+          <p class="text-xs text-[#6E565E]">Apni photos, 3 video clips aur chitti ka text yahan se set karein.</p>
+        </div>
+        <button id="closeCustomizeBtn" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-6 mt-5">
+        <!-- Girlfriend Preview Mode -->
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-rose-50/70 border border-rose-200/70">
+          <div>
+            <div class="text-sm font-semibold text-[#2D1F24]">Girlfriend View Mode</div>
+            <div class="text-xs text-[#6E565E]">Hide the Customize button so she only sees the surprise.</div>
+          </div>
+          <button id="enableGfViewBtn" class="px-4 py-2 rounded-full bg-[#C84B66] text-white text-xs font-semibold hover:bg-[#B23B55] transition">
+            Preview Mode
+          </button>
+        </div>
+
+        <!-- Edit Opening Message -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E565E] mb-1.5">Opening Cute Message</label>
+          <textarea id="inputOpeningMsg" rows="2" class="w-full rounded-xl border border-stone-200 p-3 text-sm focus:outline-none focus:border-rose-400"></textarea>
+        </div>
+
+        <!-- Edit Love Letter -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E565E] mb-1.5">Auto-Writing Chitti (Love Letter)</label>
+          <textarea id="inputLetterText" rows="5" class="w-full rounded-xl border border-stone-200 p-3 text-sm focus:outline-none focus:border-rose-400"></textarea>
+        </div>
+
+        <!-- Edit Scratch Card Secret -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E565E] mb-1.5">Hidden Scratch Card Surprise</label>
+          <input id="inputScratchMsg" type="text" class="w-full rounded-xl border border-stone-200 p-3 text-sm focus:outline-none focus:border-rose-400" />
+        </div>
+
+        <!-- Upload Multiple Photos -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E565E] mb-1.5">Add Multiple Photos</label>
+          <label class="flex items-center justify-center gap-2 w-full p-4 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 hover:bg-rose-50 text-rose-700 text-sm font-medium transition">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            <span>Select Photos (Multiple allowed)</span>
+            <input id="modalPhotoUpload" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <!-- Upload 3 Video Clips -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E565E] mb-2">Upload Your 3 Short Video Clips</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="p-3 rounded-xl border border-stone-200 hover:border-rose-300 bg-stone-50 text-center text-xs font-medium cursor-pointer">
+              🎬 Clip 1 Upload
+              <input data-video-idx="0" type="file" accept="video/*" class="modal-video-input hidden" />
+            </label>
+            <label class="p-3 rounded-xl border border-stone-200 hover:border-rose-300 bg-stone-50 text-center text-xs font-medium cursor-pointer">
+              🎬 Clip 2 Upload
+              <input data-video-idx="1" type="file" accept="video/*" class="modal-video-input hidden" />
+            </label>
+            <label class="p-3 rounded-xl border border-stone-200 hover:border-rose-300 bg-stone-50 text-center text-xs font-medium cursor-pointer">
+              🎬 Clip 3 Upload
+              <input data-video-idx="2" type="file" accept="video/*" class="modal-video-input hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Hidden Easter Egg Hint for Boyfriend -->
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <strong>Hidden Features Tip:</strong> Tell her to tap the <strong>10:47 PM</strong> time badge 3 times (or tap the ✨ sparkle icon in the top bar) to unlock the Secret Midnight Note!
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-stone-100 flex justify-end gap-3">
+        <button id="saveCustomizeBtn" class="px-6 py-2.5 rounded-full bg-[#C84B66] hover:bg-[#B23B55] text-white text-sm font-semibold shadow-md transition">
+          Save & Apply
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL
+  ========================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative max-w-2xl w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <button id="closeLightboxBtn" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 z-10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Memory" class="w-full max-h-[65vh] object-contain rounded-2xl bg-stone-50" />
+      <p id="lightboxCaption" class="font-handwriting text-2xl sm:text-3xl text-center text-[#2D1F24] mt-3"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECRET MIDNIGHT VAULT MODAL (HIDDEN EASTER EGG)
+  ========================================================== -->
+  <div id="secretVaultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-gradient-to-br from-[#FFFDF9] to-[#FFF0F3] border-2 border-amber-300 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl relative">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+        <i data-lucide="lock-open" class="w-7 h-7"></i>
+      </div>
+      <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-700">Secret Midnight Note • 10:47 PM</span>
+      <h3 class="font-serif-display text-2xl font-bold text-[#2D1F24] mt-2">Tumne Secret Dhoondh Liya! ✨</h3>
+      <p class="mt-3 text-sm sm:text-base text-[#5C454D] leading-relaxed">
+        "Raat ke 10:47 PM par jab tumne haan bola tha, tab se lekar aaj tak — meri har subah aur har shaam sirf tumse hai, Kismish. Tum duniya ki sabse khoobsurat ladki ho aur ek din sabse behtareen doctor banogi. Wahi purana Diva wala confidence rakhna hamesha ❤️"
+      </p>
+      <button id="closeSecretVaultBtn" class="mt-6 px-6 py-2.5 rounded-full bg-[#C84B66] text-white text-sm font-semibold hover:bg-[#B23B55] transition">
+        Aww, Close ❤️
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. STATE & DEFAULT DATA (BOYFRIEND -> GIRLFRIEND)
+    // =========================================================
+    const START_TIMESTAMP = new Date('2022-12-13T22:47:00+05:30').getTime();
+
+    const state = {
+      envelopeOpened: false,
+      sparklesEnabled: true,
+      hugCount: 0,
+      timeBadgeTaps: 0,
+      typingTimer: null,
+      typingStarted: false,
+      openingMessage: "Hey Kismish... Aaj humare 4 saal pure ho rahe hain aur main chahta tha ki tumhare chehre par wo pyaari si smile aaye jo mujhe sabse zyada pasand hai. Bas is chitti ko kholo ❤️",
+      letterText: `Meri Pyaari Kismish,
+
+Aaj humare saath ko pure 4 saal ho gaye hain, aur sach kahun toh aaj bhi jab main us raat ke 10:47 PM ke baare mein sochta hoon jab tumne mujhe "YES" bola tha, toh mere chehre par bilkul wahi wali smile aa jaati hai. In 4 saalon mein maine tumhe har roop mein dekha hai — haste hue, thakte hue, aur ladte hue bhi.
+
+Anu, mujhe pata hai tumne apni zindagi mein kitni takleefein jheli hain. Kitni baar aisa waqt aaya jab tumne sab kuch bilkul akele handle kiya, bina kisi ko bataye apne akelepan se fight ki aur kabhi haar nahi maani. Par ek baat bolun — tum kabhi bhi akeli nahi thi, Anu. Aur please, apna wo purana wala confidence hamesha carry rakhna, Diva! Mujhe tumhara wahi fearless attitude chahiye jisme tum kisi ki bhi band baja deti ho — bilkul waise hi jaise tum Pawan se ladne chali gayi thi sirf isliye kyunki usne push kiya tha! Mujhe wahi wala unstoppable confidence chahiye tumhare andar, kyunki jab tum uss form mein hoti ho na, koi tumhare aage tik nahi sakta.
+
+Tum ek din is duniya ki sabse achi doctor banogi, kyunki tumhare paas sirf dimaag nahi, ek bohot hi saaf aur pyaara dil bhi hai. Mere liye toh tum is poori duniya ki sabse achi ladki ho — aur sach kahun toh sabse khoobsurat bhi.
+
+Waise ek baat bataun, doctor sahiba? Tum itni khoobsurat ho ki tumhe dekh kar hi meri saari thakaan aur har bimari bina dawai ke theek ho jaati hai. Lekin haan, tumhare nakhre aur chhoti-chhoti baaton par muh fulana bhi kam nahi hai — itna attitude dikhati ho jaise poori duniya tumhare ishare par chalti ho! Jab tum gussa hoke mujhe ignore karne ki acting karti ho na, kasam se aur zyada pareshan karne ka mann karta hai tumhe 😉 Par kya karun, ladte hue bhi itni cute lagti ho ki har baar main hi pighal jaata hoon. Mere dil ka ilaaj sirf tumhare paas hai, toh apne is special patient ko thoda kam sataya karo... ya chalo, jitna pareshan karna hai kar lo, jhelna toh mujhe hi hai!
+
+Thank you meri zindagi ko itna khoobsurat banane ke liye, Kismish. Happy 4th Anniversary! Hamesha aise hi meri ban kar rehna ❤️`,
+      scratchMessage: "Ek special Rishikesh wali trip, Ganga aarti, long drive & unlimited hugs — aur doctor sahiba, aaj mere dil ka ilaaj sirf tumhari ek kiss hai! 😉❤️",
+      photos: [
+        {
+          id: 'p1',
+          src: 'a1.jpg',
+          caption: 'Humare saath ke sabse pyare pal ✨',
+          date: 'Memory 01',
+          tilt: '-1.8deg'
+        },
+        {
+          id: 'p2',
+          src: 'a2.jpg',
+          caption: 'Tumhari wo smile jispe main fida hoon ❤️',
+          date: 'Memory 02',
+          tilt: '1.8deg'
+        },
+        {
+          id: 'p3',
+          src: 'a3.jpg',
+          caption: 'Har waqt bas tum aur main 🌙',
+          date: 'Memory 03',
+          tilt: '-1.5deg'
+        },
+        {
+          id: 'p4',
+          src: 'a4.jpg',
+          caption: '4 saal aur endless yaadein 📸',
+          date: 'Memory 04',
+          tilt: '1.5deg'
+        }
+      ],
+      videos: [
+        { id: 'v1', title: 'Moment 01 • Us ❤️', caption: 'Humari pyaari si yaad', src: 'v1.mp4' },
+        { id: 'v2', title: 'Moment 02 • Humari Masti ✨', caption: 'Hamesha aise hi haste rehna', src: 'v2.mp4' },
+        { id: 'v3', title: 'Moment 03 • Forever Vibes 🌙', caption: 'Tumhara saath sabse khaas', src: 'v3.mp4' },
+        { id: 'v4', title: 'Moment 04 • 4 Saal Special 🎬', caption: 'Abhi toh bas shuruwat hai', src: 'v4.mp4' }
+      ]
+    };
+
+    // =========================================================
+    // 2. HELPERS & TOAST
+    // =========================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function launchConfetti(isBig = false) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: isBig ? 110 : 55,
+        spread: isBig ? 90 : 65,
+        origin: { y: 0.65 },
+        colors: ['#C84B66', '#F4A2B2', '#D4A373', '#FFE5EC', '#FFF0F3']
+      });
+    }
+
+    // =========================================================
+    // 3. VISIBLE CURSOR + ROSE-GOLD SPARKLE TRAIL
+    // =========================================================
+    let lastSparkleTime = 0;
+    document.addEventListener('mousemove', (e) => {
+      if (!state.sparklesEnabled) return;
+      const now = Date.now();
+      if (now - lastSparkleTime < 40) return;
+      lastSparkleTime = now;
+
+      const dot = document.createElement('div');
+      dot.className = 'cursor-sparkle';
+      const size = Math.random() * 7 + 5;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+      dot.style.background = Math.random() > 0.45 ? 'rgba(200, 75, 102, 0.55)' : 'rgba(212, 163, 115, 0.65)';
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 850);
+    });
+
+    document.getElementById('toggleSparkleBtn').addEventListener('click', () => {
+      state.sparklesEnabled = !state.sparklesEnabled;
+      document.getElementById('sparkleBtnLabel').textContent = state.sparklesEnabled ? 'Sparkles: ON' : 'Sparkles: OFF';
+    });
+
+    // =========================================================
+    // 4. STEP 1: ENVELOPE OPENING & STEP-BY-STEP REVEAL
+    // =========================================================
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const envelopeBox = document.getElementById('envelopeBox');
+    const unlockedChapters = document.getElementById('unlockedChapters');
+
+    openEnvelopeBtn.addEventListener('click', () => {
+      if (!state.envelopeOpened) {
+        state.envelopeOpened = true;
+        envelopeBox.classList.add('envelope-open');
+        document.getElementById('envelopeHint').textContent = 'Chitti khul gayi! Neeche scroll karein ↓';
+        unlockedChapters.classList.remove('chapters-locked');
+        launchConfetti(true);
+        initScratchCard();
+        observeSections();
+        setTimeout(() => {
+          document.getElementById('step2-time').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 650);
+      } else {
+        document.getElementById('step2-time').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    function observeSections() {
+      const sections = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.id === 'step3-letter' && !state.typingStarted) {
+              state.typingStarted = true;
+              startAutoTypingLetter();
+            }
+          }
+        });
+      }, { threshold: 0.05 });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // =========================================================
+    // 5. LIVE 4-YEAR COUNTER (FROM 13 DEC 2022, 10:47 PM)
+    // =========================================================
+    function updateAnniversaryCounter() {
+      const now = Date.now();
+      const diff = Math.max(0, now - START_TIMESTAMP);
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+
+      const years = Math.floor(totalDays / 365.2425);
+      const remDays = Math.floor(totalDays - years * 365.2425);
+      const hours = totalHours % 24;
+      const minutes = totalMinutes % 60;
+      const seconds = totalSeconds % 60;
+
+      const displayYears = totalDays >= 1459 ? Math.max(4, years) : years;
+      document.getElementById('cntYears').textContent = displayYears;
+      document.getElementById('cntDays').textContent = totalDays >= 1459 && years < 4 ? 0 : remDays;
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateAnniversaryCounter();
+    setInterval(updateAnniversaryCounter, 1000);
+
+    // =========================================================
+    // 6. AUTO-WRITING CHITTI (TYPEWRITER EFFECT)
+    // =========================================================
+    function startAutoTypingLetter() {
+      clearInterval(state.typingTimer);
+      const target = document.getElementById('typedLetterText');
+      const sig = document.getElementById('letterSignature');
+      const caret = document.getElementById('letterCaret');
+      target.textContent = '';
+      sig.classList.add('opacity-0');
+      caret.style.display = 'inline-block';
+
+      const text = state.letterText;
+      let idx = 0;
+      state.typingTimer = setInterval(() => {
+        if (idx < text.length) {
+          target.textContent += text.slice(idx, idx + 2);
+          idx += 2;
+        } else {
+          clearInterval(state.typingTimer);
+          sig.classList.remove('opacity-0');
+          caret.style.display = 'none';
+        }
+      }, 22);
+    }
+
+    document.getElementById('replayLetterBtn').addEventListener('click', () => {
+      state.typingStarted = true;
+      startAutoTypingLetter();
+    });
+
+    document.getElementById('instantLetterBtn').addEventListener('click', () => {
+      clearInterval(state.typingTimer);
+      document.getElementById('typedLetterText').textContent = state.letterText;
+      document.getElementById('letterSignature').classList.remove('opacity-0');
+      document.getElementById('letterCaret').style.display = 'none';
+    });
+
+    // =========================================================
+    // 7. PHOTO GALLERY RENDER + MULTI-UPLOAD + LIGHTBOX
+    // =========================================================
+    function renderPhotos() {
+      const grid = document.getElementById('photoGalleryGrid');
+      grid.innerHTML = '';
+
+      state.photos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card bg-white p-3 rounded-2xl border border-rose-100 shadow-[0_12px_30px_-10px_rgba(160,70,90,0.14)] cursor-pointer relative';
+        card.style.transform = `rotate(${photo.tilt || (index % 2 === 0 ? '-1.5deg' : '1.5deg')})`;
+
+        card.innerHTML = `
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-rose-50">
+            <img src="${photo.src}" alt="Us" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLightbox(photo));
+        grid.appendChild(card);
+      });
+    }
+
+    function openLightbox(photo) {
+      document.getElementById('lightboxImg').src = photo.src;
+      document.getElementById('lightboxCaption').textContent = '';
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    function handlePhotoFiles(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.photos.push({
+            id: 'user_p_' + Date.now() + '_' + i,
+            src: ev.target.result,
+            caption: file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ') || 'Our Special Moment ❤️',
+            date: 'Added by You',
+            tilt: i % 2 === 0 ? '-1.5deg' : '1.5deg'
+          });
+          renderPhotos();
+        };
+        reader.readAsDataURL(file);
+      });
+      showToast(`${files.length} photo(s) added to gallery! 📸`);
+    }
+
+    document.getElementById('quickPhotoUpload').addEventListener('change', (e) => handlePhotoFiles(e.target.files));
+    document.getElementById('modalPhotoUpload').addEventListener('change', (e) => handlePhotoFiles(e.target.files));
+
+    // =========================================================
+    // 8. 3 VIDEO CLIPS RENDER + UPLOAD
+    // =========================================================
+    function renderVideos() {
+      const grid = document.getElementById('videoClipsGrid');
+      grid.innerHTML = '';
+
+      state.videos.forEach((vid, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-4 border border-rose-100 shadow-[0_12px_30px_-10px_rgba(160,70,90,0.12)] flex flex-col justify-between';
+
+        const mediaHtml = vid.src
+          ? `<video src="${vid.src}" controls playsinline class="w-full h-52 object-cover rounded-2xl bg-black"></video>`
+          : `<div class="w-full h-52 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 border border-dashed border-rose-200 flex flex-col items-center justify-center p-4 text-center">
+               <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-rose-500 mb-2">
+                 <i data-lucide="film" class="w-6 h-6"></i>
+               </div>
+               <p class="text-xs font-semibold text-[#2D1F24]">Video Clip ${idx + 1}</p>
+               <p class="text-[11px] text-[#6E565E] mt-0.5">${vid.caption}</p>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            ${mediaHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.card-video-input').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          handleVideoUpload(idx, e.target.files[0]);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleVideoUpload(idx, file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      state.videos[idx].src = url;
+      renderVideos();
+      showToast(`Video Clip ${idx + 1} added! 🎬`);
+    }
+
+    document.querySelectorAll('.modal-video-input').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.videoIdx);
+        handleVideoUpload(idx, e.target.files[0]);
+      });
+    });
+
+    // =========================================================
+    // 9. HIDDEN SURPRISE #1: GOLD FOIL SCRATCH CARD
+    // =========================================================
+    function initScratchCard() {
+      const canvas = document.getElementById('scratchCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 400;
+      canvas.height = rect.height || 176;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#E6C280');
+      grad.addColorStop(0.5, '#D4A359');
+      grad.addColorStop(1, '#E8C98F');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#5D4018';
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Scratch Here for Your Surprise ✨', canvas.width / 2, canvas.height / 2 + 5);
+
+      let isDrawing = false;
+      function scratch(x, y) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      canvas.onmousedown = (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); };
+      canvas.onmousemove = (e) => { if (!isDrawing) return; const p = getPos(e); scratch(p.x, p.y); };
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.ontouchstart = (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); };
+      canvas.ontouchmove = (e) => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); scratch(p.x, p.y); };
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+
+    document.getElementById('resetScratchBtn').addEventListener('click', initScratchCard);
+
+    // =========================================================
+    // 10. HIDDEN SURPRISE #2: SECRET MIDNIGHT VAULT & CELEBRATION
+    // =========================================================
+    function openSecretVault() {
+      const modal = document.getElementById('secretVaultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti(true);
+    }
+
+    document.getElementById('magicTimeBadge').addEventListener('click', () => {
+      state.timeBadgeTaps++;
+      if (state.timeBadgeTaps >= 3) {
+        state.timeBadgeTaps = 0;
+        openSecretVault();
+      } else {
+        showToast(`Tap ${3 - state.timeBadgeTaps} more time(s) for a secret! ✨`);
+      }
+    });
+
+    document.getElementById('secretStarBtn').addEventListener('click', openSecretVault);
+    document.getElementById('closeSecretVaultBtn').addEventListener('click', () => {
+      const modal = document.getElementById('secretVaultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('celebrateFinaleBtn').addEventListener('click', () => {
+      launchConfetti(true);
+      setTimeout(() => launchConfetti(false), 300);
+      showToast('Happy 4th Anniversary! 4 Saal Saath ❤️🎉');
+    });
+
+    document.getElementById('sendHugBtn').addEventListener('click', () => {
+      state.hugCount++;
+      document.getElementById('hugCountBadge').textContent = state.hugCount;
+      launchConfetti(false);
+      showToast(`Virtual Hug Sent! (${state.hugCount}) 🤗❤️`);
+    });
+
+    // =========================================================
+    // 11. CUSTOMIZE STUDIO MODAL & GIRLFRIEND PREVIEW MODE
+    // =========================================================
+    const customizeModal = document.getElementById('customizeModal');
+    const openCustomizeBtn = document.getElementById('openCustomizeBtn');
+    const girlfriendViewBtn = document.getElementById('girlfriendViewBtn');
+
+    openCustomizeBtn.addEventListener('click', () => {
+      document.getElementById('inputOpeningMsg').value = state.openingMessage;
+      document.getElementById('inputLetterText').value = state.letterText;
+      document.getElementById('inputScratchMsg').value = state.scratchMessage;
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+    });
+
+    document.getElementById('closeCustomizeBtn').addEventListener('click', () => {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    });
+
+    document.getElementById('saveCustomizeBtn').addEventListener('click', () => {
+      state.openingMessage = document.getElementById('inputOpeningMsg').value.trim() || state.openingMessage;
+      state.letterText = document.getElementById('inputLetterText').value.trim() || state.letterText;
+      state.scratchMessage = document.getElementById('inputScratchMsg').value.trim() || state.scratchMessage;
+
+      document.getElementById('openingMessageDisplay').textContent = state.openingMessage;
+      document.getElementById('scratchMessageText').textContent = state.scratchMessage;
+      if (state.typingStarted) startAutoTypingLetter();
+
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+      showToast('Changes saved! ✨');
+    });
+
+    document.getElementById('enableGfViewBtn').addEventListener('click', () => {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+      openCustomizeBtn.classList.add('hidden');
+      girlfriendViewBtn.classList.remove('hidden');
+      showToast('Girlfriend View enabled! ❤️');
+    });
+
+    girlfriendViewBtn.addEventListener('click', () => {
+      openCustomizeBtn.classList.remove('hidden');
+      girlfriendViewBtn.classList.add('hidden');
+      showToast('Customize button restored!');
+    });
+
+    // =========================================================
+    // 12. INITIALIZE ON LOAD
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPhotos();
+      renderVideos();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
